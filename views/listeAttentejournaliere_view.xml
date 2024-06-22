@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_appointment_tree" model="ir.ui.view">
+        <field name="name">dental.appointment.tree</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="appointment_serial"/>
+                <field name="patient_id"/>
+                <field name="medical_acts"/>
+                <field name="box_id"/>
+                <field name="appointment_date"/>
+                <field name="appointment_length"/>
+                <field name="status"/>
+                <field name="appointed_doctor_id"/>
+                <field name="appointed_intern_id"/>
+            </tree>
+        </field>
+    </record>
+
+
+
+    <record id="appointment_form" model="ir.ui.view">
+        <field name="name">dental.appointment.form</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+               <header>
+                   <button name="save_and_close" string="Enregistrer" type="object" class="btn-primary" context="{ 'close_after_process': True }"/>
+                   <field name="status" widget="statusbar" statusbar_visible="prévu,confirmée,consultation,validée"
+                           options="{'clickable':'1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="appointment_serial"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" placeholder="Fiche patient"/>
+                            <field name="medical_acts"/>
+                            <field name="box_id" placeholder="Numéro du box" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="note" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="appointment_date"/>
+                            <field name="appointment_length" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="checkup_date" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="appointed_doctor_id" placeholder="Nom du praticien" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="appointed_intern_id" placeholder="Nom d'interne" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Appointment details " >
+                            <field name='description' placeholder="Détails" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="appointment_search" model="ir.ui.view">
+        <field name="name">dental.appointment.search</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Appointment">
+                <field name="patient_id"/>
+                <field name="appointed_doctor_id"/>
+                <field name="appointed_intern_id"/>
+                <field name="medical_acts" filter_domain="[('medical_acts', '=', 'empreinte_pour_appareillage')]"/>
+                <separator/>
+                <filter string="Aujourd'hui" name="filter_today" domain="[('appointment_date', '&gt;=', (context_today().strftime('%Y-%m-%d') + ' 00:00:00')), ('appointment_date', '&lt;=', (context_today().strftime('%Y-%m-%d') + ' 23:59:59'))]"  />
+                <filter string="Empreinte pour appareillage" name="filter_empreinte" domain="[('medical_acts', '=', 'empreinte_pour_appareillage')]" />
+                <group expand="1" string="Group By">
+                    <filter string="Status" name="state" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="appointment_kanban" model="ir.ui.view">
+        <field name="name">dental.appointment.kanban</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" default_order="appointment_date">
+                <field name="patient_id"/>
+                <field name="medical_acts"/>
+                <field name="box_id"/>
+                <field name="status"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_color_#{record.color.raw_value} oe_kanban_card oe_kanban_global_click oe_semantic_html_override">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <h1 class="o_kanban_record_title">
+                                            <field name="patient_id"/>
+                                    </h1>
+                                    <ul>
+                                        <li>Date Rendez-vous :
+                                            <field name="appointment_date"/>
+                                        </li>
+                                        <li>Acte Medical :
+                                            <field name="medical_acts"/>
+                                        </li>
+                                        <li>Docteur:
+                                            <field name="appointed_doctor_id"/>
+                                        </li>
+                                        <li>Interne:
+                                            <field name="appointed_intern_id"/>
+                                        </li>
+                                        <li>Box :
+                                            <field name="box_id"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="appointment_timeline" model="ir.ui.view">
+    <field name="model">dental.appointment</field>
+    <field name="type">timeline</field>
+    <field name="arch" type="xml">
+        <timeline
+            date_start="appointment_date"
+            date_stop="checkup_date"
+            default_group_by="appointed_intern_id"
+            event_open_popup="true"
+            mode="day"
+        >
+            <field name="appointed_intern_id" />
+            <templates>
+                <t t-name="timeline-item">
+                    <div class="o_project_timeline_item">
+                        <!-- Remove or replace the t-foreach if user_ids is not necessary -->
+                        <!-- <t t-foreach="record.user_ids" t-as="user">
+                        </t> -->
+                        <span name="display_name">
+                            <t t-esc="record.display_name" />
+                        </span>
+                        <small
+                            name="planned_hours"
+                            class="text-info ml4"
+                            t-if="record.planned_hours"
+                        >
+                            <t t-esc="record.notes" />
+                        </small>
+                    </div>
+                </t>
+            </templates>
+        </timeline>
+    </field>
+</record>
+
+
+    <record id="action_appointment_tree" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="context">{'search_default_filter_today':1}</field>
+        <field name="view_mode">kanban,form,search,tree,timeline</field>
+    </record>
+    <record id="action_your_model_form" model="ir.actions.act_window">
+        <field name="name">Print Form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'print': True}</field>
+    <field name="view_id" ref="appointment_form"/>
+</record>
+</odoo>

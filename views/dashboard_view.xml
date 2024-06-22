@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+<odoo>
+
+
+    <record id="appointment_graph" model="ir.ui.view">
+        <field name="name">dental.appointment.graph</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointment Graph" type="pie">
+                <field name="medical_acts" type="row"/>
+                <field name="id" type="measure" operator="count"/>
+            </graph>
+        </field>
+    </record>
+
+
+        <record id="appointment_graph2" model="ir.ui.view">
+        <field name="name">dental.appointment.graph</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointment Graph" type="pie">
+                <field name="appointment_length" type="row"/>
+                <field name="id" type="measure" operator="count"/>
+            </graph>
+        </field>
+    </record>
+
+    
+
+
+    <record id="appointment_bar" model="ir.ui.view">
+        <field name="name">dental.appointment.bar</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments by Day" type="line">
+                <field name="appointment_date" type="row" interval="day" />
+                <field name="id" type="measure" operator="count"/>
+            </graph>
+        </field>
+    </record>
+
+
+    <record id="appointment_intern_bar" model="ir.ui.view">
+        <field name="name">dental.appointment.intern.bar</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments by Intern" type="bar" order="desc">
+                <field name="appointed_intern_id" type="row"/>
+                <field name="id" type="measure" operator="count"/>
+            </graph>
+        </field>
+    </record>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<record id="act_intern_appointments_bar" model="ir.actions.act_window">
+    <field name="name">Appointments by Intern</field>
+    <field name="res_model">dental.appointment</field>
+    <field name="view_mode">graph</field>
+    <field name="view_id" ref="service_pedodontie.appointment_intern_bar"/>
+</record>
+
+
+    <record id="act_patient_appointments" model="ir.actions.act_window">
+        <field name="name">Classification des consultations par actes médicaux</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="service_pedodontie.appointment_graph"/>
+    </record>
+
+    <record id="act_total_appointments" model="ir.actions.act_window">
+        <field name="name">N rendez-vous:</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="service_pedodontie.appointment_graph2"/>
+    </record>
+
+
+
+    <record id="act_total_appointments_bar" model="ir.actions.act_window">
+        <field name="name">N rendez-vous par jour</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="service_pedodontie.appointment_bar"/>
+    </record>
+
+
+
+    <record id="dashboard_form_view" model="ir.ui.view">
+        <field name="name">Dashboard Form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1-2">
+                    <column>
+                        <action
+                                string="Classification des consultations par actes médicaux:"
+                            name="%(service_pedodontie.act_patient_appointments)d"/>
+                        <action
+                            string="Classification des consultations selon leurs temps:"
+                            name="%(service_pedodontie.act_total_appointments)d"/>
+                    </column>
+                    <column>
+                        <action
+                            string="N°rendez-vous par jour"
+                            name="%(service_pedodontie.act_total_appointments_bar)d"/>
+                         <action
+                            string="Classification des consultations par internes"
+                            name="%(service_pedodontie.act_intern_appointments_bar)d"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+
+    <record id="dental_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="dashboard_form_view"/>
+    </record>
+
+</odoo>

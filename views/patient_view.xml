@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_patient_patient_tree" model="ir.ui.view">
+        <field name="name">patient.patient.tree</field>
+        <field name="model">patient.patient</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_serial" readonly="1"/>
+                <field name="patient_name"/>
+                <field name="tutor"/>
+                <field name="contact_number"/>
+                <field name="age" readonly="1"/>
+                <field name="carte_soin"/>
+                <field name="patient_appointment_ids"/>
+            </tree>
+        </field>
+    </record>
+
+        <record id="view_patient_patient_form" model="ir.ui.view">
+        <field name="name">patient.patient.form</field>
+        <field name="model">patient.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                   <button name="save_and_close" string="Enregistrer" type="object" class="btn-primary" context="{ 'close_after_process': True }"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Fiche patient</h1>
+                    </div>
+                    <h1>
+                        <field name="patient_serial" placeholder="Numéro fiche centrale" />
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="patient_prenom" placeholder="Prénom"/>
+                            <field name="patient_nom" placeholder="Nom"/>
+                            <field name="patient_name" readonly="1"/>
+                            <field name="gender" placeholder="Sexe"/>
+                            <field name="date_of_birth"/>
+                            <field name="age" readonly="1" placeholder="Sexe"/>
+                        </group>
+                        <group>
+                            <field name="tutor" placeholder="Nom du parent"/>
+                            <field name="contact_number" placeholder="Numéro de téléphone"/>
+                            <span style="font-weight: 600; color: black;">Address:</span>
+                            <div class="o_address_format">
+                                <div class="o_address_city_state">
+                                    <field name="city" placeholder="Ville" class="o_address_city"/>
+                                    <field name="state" class="o_address_state" placeholder="Gouvernorat"/>
+                                </div>
+                            </div>
+                            <field name="carte_id" placeholder="Numéro du carte soin"/>
+                            <field name="carte_soin"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details sur le patient">
+                            <field name="description" placeholder="Etat du patient"/>
+                        </page>
+                        <page string="Rendez-vous">
+                            <group string="Num. des Rendez-vous:">
+                                <h2>
+                                    <field name="total_appointments"/>
+                                </h2>
+                            </group>
+                            <field name="patient_appointment_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_patient_patient_tree" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">patient.patient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+

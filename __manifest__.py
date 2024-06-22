@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Service OPP',
+    'version': '1.0',
+    'summary': 'Service d’Odontologie pédiatrique et Prévention',
+    'description': """Ce module aide à gérer les services dentaires.""",
+    'category': 'Pédiatrie',
+    'sequence': -101,
+    'author': 'Chadi Kammoun & Salim Boussaid',
+    'company': 'IA4MED',
+    'maintainer': 'Chadi Kammoun & Salim Boussaid',
+    'depends': ['base', 'portal', 'utm', 'mail', 'l10n_co','hr_holidays','board'],
+    'data': [
+        'views/box_view.xml',
+        'views/doctor_view.xml',
+        'views/patient_view.xml',
+        'views/department_view.xml',
+        'views/appointment_view.xml',
+        'views/listeAttentejournaliere_view.xml',
+        'report/patient_report.xml',
+        'report/patient_template.xml',
+        'views/login_screen.xml',
+        'views/dashboard_view.xml',
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/data.xml',
+        'views/opp_views.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'service_pedodontie/static/src/js/chatter_camera.js',
+            'service_pedodontie/static/src/xml/chatter_camera.xml',
+        ],
+    },
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}

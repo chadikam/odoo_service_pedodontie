@@ -1,0 +1,57 @@
+<odoo>
+    <template id="patient_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure">
+                            <div class="oe_title">
+                                <h1>Fiche patient</h1>
+                            </div>
+                            <h1><span t-field="doc.patient_serial"/></h1>
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <p><strong>Nom complet:</strong> <span t-field="doc.patient_name"/></p>
+                                    <p><strong>Sexe:</strong> <span t-field="doc.gender"/></p>
+                                    <p><strong>Date de naissance:</strong> <span t-field="doc.date_of_birth"/></p>
+                                    <p><strong>Âge:</strong> <span t-field="doc.age"/></p>
+                                    <p><strong>Nom du parent:</strong> <span t-field="doc.tutor"/></p>
+                                    <p><strong>Numéro de téléphone:</strong> <span t-field="doc.contact_number"/></p>
+                                    <p><strong>Adresse:</strong> <span t-field="doc.city"/> - <span t-field="doc.state"/></p>
+                                    <p><strong>Numéro de carte soin:</strong> <span t-field="doc.carte_id"/></p>
+                                    <p><strong>Type de carte soin:</strong> <span t-field="doc.carte_soin"/></p>
+                                </div>
+                            </div>
+                            <div class="oe_chatter">
+                                <p><strong>Description:</strong> <span t-field="doc.description"/></p>
+                            </div>
+                            <h3>Rendez-vous</h3>
+                            <p><strong>Num. des Rendez-vous:</strong> <span t-field="doc.total_appointments"/></p>
+                            <table class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Acte</th>
+                                        <th>Docteur</th>
+                                        <th>Interne</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.patient_appointment_ids" t-as="appointment">
+                                        <tr>
+                                            <td><span t-field="appointment.appointment_date"/></td>
+                                            <td><span t-field="appointment.medical_acts"/></td>
+                                            <td><span t-field="appointment.appointed_doctor_id"/></td>
+                                            <td><span t-field="appointment.appointed_intern_id"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

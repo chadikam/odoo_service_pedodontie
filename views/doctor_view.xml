@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_doctor_kanban" model="ir.ui.view">
+        <field name="name">hospital.doctor.kanban</field>
+        <field name="model">hospital.doctor</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="image"/>
+                <field name="id"/>
+                <field name="role"/>
+                <field name="note"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_image d-none d-md-block"
+                                 t-att-style="'background-image: url(' +
+                                              kanban_image('hospital.doctor', 'image', record.id.raw_value, placeholder) +
+                                              ')'">
+                            </div>
+                            <div class="oe_kanban_details d-flex flex-column">
+                                <strong>
+                                    <field name="partner_id" placeholder="Nom d'utilisateur"/>
+                                </strong>
+                                <ul>
+                                    <li>
+                                        ID: <field name="doctor_serial"/>
+                                    </li>
+                                    <li>
+                                        Role: <field name="role"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="view_doctor_tree" model="ir.ui.view">
+        <field name="name">hospital.doctor.tree</field>
+        <field name="model">hospital.doctor</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+                <field name="doctor_serial"/>
+                <field name="role"/>
+                <field name="phone"/>
+                <field name="view_appointment_ids" groups="service_pedodontie.group_chef_service,service_pedodontie.group_enseignant"/>
+                <field name="view_appointment_ids1" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne"/>
+                <field name="note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_doctor_form" model="ir.ui.view">
+        <field name="name">hospital.doctor.form</field>
+        <field name="model">hospital.doctor</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                   <button name="save_and_close" string="Enregistrer" type="object" class="btn-primary" context="{ 'close_after_process': True }"/>
+                </header>
+                <sheet>
+                     <div class="oe_title">
+                        <h1>
+                            <field name="doctor_serial" readonly="1"/>
+                        </h1>
+                    </div>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <field name="partner_id" placeholder="Nom d'utilisateur"/>
+                            <field name="gender"/>
+                        </group>
+                        <group>
+                            <field name="role"/>
+                            <field name="phone" placeholder="Numéro de téléphone"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="About">
+                            <field name='note' placeholder="Details"/>
+                        </page>
+                        <page string="Patient List" autofocus="autofocus">
+                            <group string="Rendez-vous:">
+                                <h2>
+                                    <field name="total_appointments"/>
+                                </h2>
+                            </group>
+                            <field name="view_appointment_ids" groups="service_pedodontie.group_chef_service,service_pedodontie.group_enseignant"/>
+                            <field name="view_appointment_ids1" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne"/>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_hospital_doctor" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.doctor</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+</odoo>

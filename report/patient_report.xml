@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_patient_patient" model="ir.actions.report">
+        <field name="name">Patient Report</field>
+        <field name="model">patient.patient</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">service_pedodontie.patient_report_template</field>
+        <field name="report_file">service_pedodontie.patient_report_template</field>
+        <field name="binding_model_id" ref="model_patient_patient"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

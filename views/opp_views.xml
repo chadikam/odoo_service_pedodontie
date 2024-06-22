@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <menuitem
+              id="menu_dental_root"
+              name="Service OPP"
+              sequence="4"
+              web_icon="service_pedodontie,static/description/icon.png"/>
+    <menuitem
+              id="menu_appointment_root"
+              name="Rendez-vous"
+              sequence="7"
+              parent="menu_dental_root"/>
+    <menuitem
+              id="menu_list"
+              name="Liste attente journaliere"
+              sequence="8"
+              action="action_appointment_tree"
+              parent="menu_appointment_root"/>
+    <menuitem
+              id="menu_appointment"
+              name="Calendrier"
+              sequence="9"
+              action="action_calendar_tree1"
+              parent="menu_appointment_root"/>
+    <menuitem
+              id="apt_patient_sub_menu"
+              name="Patients"
+              parent="menu_dental_root"
+              action="action_patient_patient_tree"
+              sequence="10"/>
+    <menuitem
+              id="menu_doctor_root"
+              name="Docteurs"
+              parent="menu_dental_root"
+              sequence="11"/>
+    <menuitem
+              id="menu_doctor"
+              name="Docteurs"
+              parent="menu_doctor_root"
+              action="action_hospital_doctor"
+              sequence="11"/>
+    <menuitem
+              id="menu_role"
+              name="Rôles"
+              parent="menu_doctor_root"
+              action="action_dental_role_tree"
+              sequence="11"
+                groups="service_pedodontie.group_chef_service"/>
+    <menuitem
+              id="menu_box"
+              name="Boxes"
+              action="action_box_tree"
+              sequence="16"
+              parent="menu_dental_root"/>
+
+    <menuitem
+            name="Tableau de bord"
+            parent="menu_dental_root"
+            action="dental_dashboard"
+            sequence="17"
+            id="menu_dashboard"
+            groups="service_pedodontie.group_chef_service"/>
+</odoo>

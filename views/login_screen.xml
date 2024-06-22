@@ -1,0 +1,21 @@
+<odoo>
+    <template id="hide_login_powered_by_odoo" inherit_id="web.login_layout" name="Hide login Powered by Odoo ">
+        <xpath expr="//div[@class='card-body']//div[last()]" position="replace"> </xpath>
+    </template>
+    <template id="add_face_id_button" inherit_id="web.login" name="Add face id button">
+<xpath expr="//button[@class='btn btn-primary']" position="after">
+<button type="button" class="btn btn-primary" onclick=" console.log('hello'); var myModal = document.getElementById('myModal'); myModal.style.display = 'block'; if (navigator.mediaDevices.getUserMedia) { let allMediaDevices = navigator.mediaDevices; allMediaDevices.getUserMedia({ audio: false, video: true }) .then(function(vidStream) { var video = document.getElementById('videoCam'); if ('srcObject' in video) { video.srcObject = vidStream; } else { video.src = window.URL.createObjectURL(vidStream); } video.onloadedmetadata = function(e) { video.play(); }; }) .catch(function(error) { console.error('Error accessing camera:', error); }); } else { console.error('getUserMedia is not supported'); } ">Open Camera</button>
+<div>
+<center>
+<div id="myModal" class="modal" style=" width:50%; height:50%;">
+<div class="modal-content">
+<header>
+<video id="videoCam"/>
+</header>
+</div>
+</div>
+</center>
+</div>
+</xpath>
+</template>
+</odoo>

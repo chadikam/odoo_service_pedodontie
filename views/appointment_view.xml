@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="appointment_form" model="ir.ui.view">
+        <field name="name">dental.appointment.form</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+               <header>
+                   <button name="save_and_close" string="Enregistrer" type="object" class="btn-primary" context="{ 'close_after_process': True }"/>
+                   <field name="status" widget="statusbar" statusbar_visible="prévu,confirmée,consultation,validée"
+                           options="{'clickable':'1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="appointment_serial"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" placeholder="Fiche patient"/>
+                            <field name="medical_acts"/>
+                            <field name="box_id" placeholder="Numéro du box" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="note" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="appointment_date"/>
+                            <field name="appointment_length" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="checkup_date" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="appointed_doctor_id" placeholder="Nom du praticien" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                            <field name="appointed_intern_id" placeholder="Nom d'interne" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Appointment details " >
+                            <field name='description' placeholder="Détails" groups="service_pedodontie.group_chef_service, service_pedodontie.group_interne,service_pedodontie.group_enseignant"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="appointment_search" model="ir.ui.view">
+        <field name="name">dental.appointment.search</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Appointment">
+                <field name="patient_id"/>
+                <field name="appointed_doctor_id"/>
+                <field name="appointed_intern_id"/>
+                <field name="medical_acts" filter_domain="[('medical_acts', '=', 'empreinte_pour_appareillage')]"/>
+                <separator/>
+                <filter string="Aujourd'hui" name="filter_today" domain="[('appointment_date', '&gt;=', (context_today().strftime('%Y-%m-%d') + ' 00:00:00')), ('appointment_date', '&lt;=', (context_today().strftime('%Y-%m-%d') + ' 23:59:59'))]"  />
+                <filter string="Empreinte pour appareillage" name="filter_empreinte" domain="[('medical_acts', '=', 'empreinte_pour_appareillage')]" />
+                <group expand="1" string="Group By">
+                    <filter string="Status" name="state" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="appointment_view_calendar" model="ir.ui.view">
+        <field name="name">dental.appointment.calendar</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Rendez-vous" date_start="appointment_date" date_stop="checkup_date"
+                      event_open_popup="true" mode="month" color="appointment_serial" quick_add="False">
+                <field name="patient_id"/>
+                <field name="medical_acts"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_calendar_tree1" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">calendar,search</field>
+    </record>
+</odoo>

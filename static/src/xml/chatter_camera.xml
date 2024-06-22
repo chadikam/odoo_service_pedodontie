@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chatter_camera.camera" t-inherit="mail.ChatterTopbar" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_ChatterTopbar_controllers')]" position="inside">
+             <button id="camera_button" type="button" t-on-click="chatterTopbar.chatter.onClickCamera"  style="border:none;background-color:white;">
+                 <i class="fa fa-camera-retro"></i>
+             </button>
+            <div>
+                <center>
+                    <div id="myModal" class="modal" style=" width:50%; height:50%;">
+                        <div class="modal-content">
+                            <header>
+                                <video id="videoCam"></video>
+                                <center>
+                                    <button id="click_photo" type="button" class="btn btn-success" t-on-click="chatterTopbar.chatter.ImageCapture">Capture</button>
+                                    <button id="stop-camera-button" type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                                </center>
+                            </header>
+                            <span hidden="hidden">
+                                <canvas id="canvas" width="1620" height="1080"></canvas>
+                            </span>
+                        </div>
+                    </div>
+                </center>
+            </div>
+        </xpath>
+    </t>
+</templates>

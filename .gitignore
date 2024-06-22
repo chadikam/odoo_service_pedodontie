@@ -1,0 +1,50 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+build/
+dist/
+*.wheel
+
+# Environment directories
+env/
+venv/
+ENV/
+.venv/
+.python-version
+
+# Odoo / database
+*.db
+*.sqlite
+*.log
+*.mo
+*.pot
+*.zip
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+
+# Secrets
+.env
+.envrc
+*.key
+*.pem
+*.crt
+
+# Node / frontend
+node_modules/
+static/build/
+static/dist/
+
+# Coverage and reports
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db

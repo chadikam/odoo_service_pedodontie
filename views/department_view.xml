@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dental_role_form" model="ir.ui.view">
+        <field name="name">dental.role.form</field>
+        <field name="model">dental.role</field>
+        <field name="arch" type="xml">
+            <form string="Dental Role">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Ajouter un rôle"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+     <record id="view_dental_role_tree" model="ir.ui.view">
+        <field name="name">dental.role.tree</field>
+        <field name="model">dental.role</field>
+        <field name="arch" type="xml">
+            <tree string="Rôles">
+                <field name="name"/>
+                <field name="total_doctors"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_dental_role_tree" model="ir.actions.act_window">
+        <field name="name">Dental Roles</field>
+        <field name="res_model">dental.role</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>
